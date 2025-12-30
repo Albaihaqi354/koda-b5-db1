@@ -1,30 +1,35 @@
 ```mermaid
 erDiagram
 Buku {
-    int id PK
-    string Name_Book
-    category_id number
+    int id_buku PK
+    string judul_buku
+    int id_kategori FK
+    int id_rak FK
 }
 
 Kategori {
-    int id pk
-    string book
-    cattegory_book number
+    int id_kategori PK
+    string nama_kategori
 }
 
 Rak_buku {
-    int id pk
-    string book
-    string book_id
+    int id_rak PK
+    string lokasi_rak
 }
 
 Petugas {
-    int id pk
-    string name
+    int id_petugas PK
+    string nama_petugas
 }
 
 Peminjaman {
-    int id pk
-    string name
+    int id_peminjaman PK
+    int id_buku FK
+    int id_petugas FK
 }
+
+Buku }|--|| Kategori : has
+Buku }|--|| Rak_buku : has
+Peminjaman }|--|| Buku : has
+Peminjaman }|--|| Petugas : has
 ```
